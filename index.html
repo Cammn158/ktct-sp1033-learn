@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KTCT Learn">
+  <title>KTCT SP1033 — Học thuộc thông minh</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-badge">KTCT</span>
+        <span class="brand-title">Học thuộc SP1033</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-view="home" id="tabHome">Học thuộc</button>
+        <button class="nav-tab" data-view="bank" id="tabBank">Ngân hàng</button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnSync" title="Sao lưu & đồng bộ tiến độ" aria-label="Sao lưu tiến độ">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button class="icon-btn" id="btnTheme" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng tối">
+          <svg id="iconSun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="iconMoon" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="viewHome" class="view">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-label">Đã thuộc</div>
+          <div class="stat-value accent-green" id="statMastered">0 / 0</div>
+          <div class="stat-bar"><div class="stat-bar-fill" id="statMasteredBar"></div></div>
+        </div>
+        <button class="stat-card stat-action" id="quickWrongBtn" type="button">
+          <div class="stat-label">Câu hay sai</div>
+          <div class="stat-value accent-red" id="statWrong">0</div>
+          <div class="stat-sub">Bấm để ôn ngay →</div>
+        </button>
+        <button class="stat-card stat-action" id="quickStarBtn" type="button">
+          <div class="stat-label">Đã gắn sao</div>
+          <div class="stat-value accent-amber" id="statStarred">0</div>
+          <div class="stat-sub">Bấm để ôn ngay →</div>
+        </button>
+      </div>
+
+      <div class="section-header-row">
+        <h2 class="section-title">Chọn bộ câu hỏi để học</h2>
+        <div class="select-helpers">
+          <button class="text-btn" id="btnSelectAll" type="button">Chọn tất cả</button>
+          <span class="dot">·</span>
+          <button class="text-btn" id="btnClearSel" type="button">Bỏ chọn</button>
+        </div>
+      </div>
+
+      <div id="datasetGroups" class="dataset-groups"></div>
+
+      <div class="start-dock" id="startDock">
+        <div class="dock-inner">
+          <div class="dock-options">
+            <label class="dock-select">
+              <span>Phạm vi</span>
+              <select id="optScope">
+                <option value="unmastered">Chưa thuộc</option>
+                <option value="all">Tất cả câu</option>
+                <option value="wrong">Chỉ câu hay sai</option>
+                <option value="starred">Chỉ câu gắn sao</option>
+              </select>
+            </label>
+            <label class="dock-select">
+              <span>Mỗi vòng</span>
+              <select id="optBatch">
+                <option value="10">10 câu</option>
+                <option value="20" selected>20 câu</option>
+                <option value="0">Tất cả</option>
+              </select>
+            </label>
+            <label class="dock-toggle">
+              <input type="checkbox" id="optShuffleQ" checked>
+              <span>Trộn câu</span>
+            </label>
+            <label class="dock-toggle">
+              <input type="checkbox" id="optShuffleO" checked>
+              <span>Trộn A–D</span>
+            </label>
+          </div>
+          <button class="btn-primary btn-start" id="btnStartLearn" type="button">
+            Bắt đầu học
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARN VIEW -->
+    <section id="viewLearn" class="view hidden">
+      <div class="learn-header">
+        <button class="btn-ghost" id="btnExitLearn" type="button">← Thoát</button>
+        <div class="learn-progress-wrap">
+          <div class="learn-progress-meta">
+            <span id="learnCountText">0 / 0 đã thuộc</span>
+            <span id="learnStreakText" class="streak-pill hidden">🔥 0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="learnProgressBar"></div>
+          </div>
+        </div>
+        <button class="icon-btn star-btn" id="btnStarCurrent" type="button" title="Gắn sao câu này (phím S)" aria-label="Gắn sao">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+      </div>
+
+      <div id="learnCardWrap">
+        <article class="quiz-card" id="quizCard">
+          <div class="card-meta">
+            <span class="chip" id="cardSource"></span>
+            <span class="chip chip-warn hidden" id="cardRetryBadge">Lặp lại câu vừa sai</span>
+            <span class="chip chip-tag hidden" id="cardTag"></span>
+          </div>
+          <div class="question-text" id="questionText"></div>
+
+          <!-- MCQ Options -->
+          <div class="options-list" id="optionsList"></div>
+
+          <!-- Essay / Calculation Exercise Controls -->
+          <div class="essay-controls hidden" id="essayControls">
+            <button class="btn-secondary btn-full" id="btnRevealSolution" type="button">Hiện lời giải từng bước</button>
+            <div class="solution-box hidden" id="solutionBox"></div>
+            <div class="essay-grade-row hidden" id="essayGradeRow">
+              <button class="btn-danger-outline" id="btnEssayAgain" type="button">Cần ôn lại (lặp cuối vòng)</button>
+              <button class="btn-success" id="btnEssayKnown" type="button">Đã nắm chắc ✓</button>
+            </div>
+          </div>
+
+          <!-- Feedback & Explanation for MCQ -->
+          <div class="feedback-box hidden" id="feedbackBox">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div class="feedback-explanation" id="feedbackExplanation"></div>
+          </div>
+        </article>
+
+        <div class="learn-footer-dock hidden" id="learnFooterDock">
+          <div class="learn-footer-inner">
+            <span class="shortcut-hint">Phím tắt: 1–4 chọn · Enter tiếp tục · S gắn sao</span>
+            <button class="btn-primary btn-next" id="btnNextQuestion" type="button">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Round Summary -->
+      <div class="summary-card hidden" id="summaryCard">
+        <div class="summary-icon">🎯</div>
+        <h2 class="summary-title" id="summaryTitle">Hoàn thành vòng học!</h2>
+        <p class="summary-sub" id="summarySub"></p>
+        <div class="summary-metrics">
+          <div class="metric">
+            <div class="metric-num accent-green" id="sumMastered">0</div>
+            <div class="metric-label">Đã thuộc vòng này</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num accent-blue" id="sumFirstTry">0%</div>
+            <div class="metric-label">Đúng ngay lần đầu</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num accent-red" id="sumMissed">0</div>
+            <div class="metric-label">Câu từng làm sai</div>
+          </div>
+        </div>
+
+        <div class="summary-missed-list hidden" id="summaryMissedWrap">
+          <h3>Xem lại nhanh các câu từng nhầm trong vòng này</h3>
+          <div id="summaryMissedList"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn-primary" id="btnContinueNext" type="button">Học vòng tiếp theo</button>
+          <button class="btn-secondary" id="btnReplayRound" type="button">Ôn lại bộ này</button>
+          <button class="btn-ghost" id="btnBackHome" type="button">Về chọn bộ câu hỏi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANK VIEW -->
+    <section id="viewBank" class="view hidden">
+      <div class="bank-toolbar">
+        <input type="search" id="bankSearch" class="search-input" placeholder="Tìm kiếm câu hỏi, từ khóa, công thức...">
+        <div class="bank-filters">
+          <select id="bankSetFilter">
+            <option value="all">Tất cả bộ câu hỏi</option>
+          </select>
+          <select id="bankStatusFilter">
+            <option value="all">Mọi trạng thái</option>
+            <option value="unmastered">Chưa thuộc</option>
+            <option value="mastered">Đã thuộc</option>
+            <option value="wrong">Hay sai</option>
+            <option value="starred">Gắn sao</option>
+          </select>
+          <label class="dock-toggle">
+            <input type="checkbox" id="bankShowAns" checked>
+            <span>Hiện đáp án</span>
+          </label>
+        </div>
+      </div>
+      <div class="bank-meta" id="bankMeta"></div>
+      <div class="bank-list" id="bankList"></div>
+    </section>
+  </main>
+
+  <!-- SYNC / BACKUP MODAL -->
+  <div class="modal-backdrop hidden" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="syncModalTitle">Sao lưu & đồng bộ tiến độ</h3>
+        <button class="icon-btn" id="btnCloseSync" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <p class="modal-desc">
+        Tiến độ học (câu đã thuộc, câu hay sai, câu gắn sao) được lưu riêng trên từng trình duyệt. Dùng mã bên dưới để chuyển tiến độ giữa máy tính và điện thoại.
+      </p>
+      <div class="modal-block">
+        <div class="modal-block-title">1. Xuất tiến độ từ máy này</div>
+        <div class="modal-btn-row">
+          <button class="btn-secondary" id="btnCopyBackup" type="button">Sao chép mã tiến độ</button>
+          <button class="btn-secondary" id="btnDownloadBackup" type="button">Tải file .json</button>
+        </div>
+      </div>
+      <div class="modal-block">
+        <div class="modal-block-title">2. Khôi phục tiến độ lên máy này</div>
+        <textarea id="importTextarea" rows="3" placeholder="Dán mã tiến độ vào đây rồi bấm Khôi phục..."></textarea>
+        <div class="modal-btn-row">
+          <button class="btn-primary" id="btnImportText" type="button">Khôi phục từ mã</button>
+          <label class="btn-secondary file-btn">
+            Chọn file .json
+            <input type="file" id="importFile" accept=".json,application/json" hidden>
+          </label>
+        </div>
+      </div>
+      <div class="modal-divider"></div>
+      <div class="modal-danger-row">
+        <button class="btn-danger-outline" id="btnResetAll" type="button">Xóa toàn bộ tiến độ</button>
+      </div>
+      <div class="toast-inline hidden" id="syncStatus"></div>
+    </div>
+  </div>
+
+  <!-- KaTeX (optional online render; app has built-in clean fallback if offline) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <!-- Question datasets: thêm/xóa file .js tại đây để thêm/bớt bộ câu hỏi -->
+  <script src="data/chuong1.js"></script>
+  <script src="data/chuong2.js"></script>
+  <script src="data/chuong3.js"></script>
+  <script src="data/chuong4.js"></script>
+  <script src="data/chuong5.js"></script>
+  <script src="data/chuong6.js"></script>
+  <script src="data/de_hk251.js"></script>
+  <script src="data/de_hk241_231.js"></script>
+  <script src="data/de_hk221.js"></script>
+  <script src="data/baitap_c3.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
