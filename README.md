@@ -1,6 +1,6 @@
 # KTCT SP1033 — Web Học Thuộc (Quizlet Learn)
 
-Bộ web học thuộc trắc nghiệm & bài tập tính toán môn Kinh tế chính trị Mác – Lênin (SP1033), gồm **312 câu trắc nghiệm** và **18 bài tập Chương 3** tách riêng thành 10 file `.js` trong thư mục `data/`.
+Bộ web học thuộc trắc nghiệm & bài tập tính toán môn Kinh tế chính trị Mác – Lênin (SP1033), gồm **437 câu trắc nghiệm** (trong đó có **125 câu nâng cao: Lý thuyết bẫy, Vận dụng & Tư duy** cho Chương 2–6) và **18 bài tập Chương 3** tách riêng thành 15 file `.js` trong thư mục `data/`.
 
 ## 1. Cách đưa lên mạng để học trên điện thoại (Miễn phí)
 

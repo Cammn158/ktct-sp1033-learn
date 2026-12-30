@@ -660,6 +660,7 @@
         <div class="bank-item-head">
           <div class="bank-badges">
             <span class="chip">${escapeHtml(item.setTitle)}</span>
+            ${item.tag ? `<span class="chip chip-tag">${renderRichText(item.tag).replace(/^<p>|<\/p>$/g, "")}</span>` : ""}
             ${rec.mastered ? `<span class="chip" style="color:var(--green);border-color:var(--green-border)">Đã thuộc</span>` : ""}
             ${rec.wrong > 0 ? `<span class="chip" style="color:var(--red);border-color:var(--red-border)">Sai ${rec.wrong} lần</span>` : ""}
           </div>

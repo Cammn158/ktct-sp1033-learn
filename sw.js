@@ -1,4 +1,4 @@
-const CACHE_NAME = "ktct-learn-v1";
+const CACHE_NAME = "ktct-learn-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,11 @@ const CORE_ASSETS = [
   "./data/chuong4.js",
   "./data/chuong5.js",
   "./data/chuong6.js",
+  "./data/nangcao_c2.js",
+  "./data/nangcao_c3.js",
+  "./data/nangcao_c4.js",
+  "./data/nangcao_c5.js",
+  "./data/nangcao_c6.js",
   "./data/de_hk251.js",
   "./data/de_hk241_231.js",
   "./data/de_hk221.js",
